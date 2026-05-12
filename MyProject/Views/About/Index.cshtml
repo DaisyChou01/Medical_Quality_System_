@@ -1,0 +1,106 @@
+﻿@using MyProject.Models;
+@using MyProject;
+@model IEnumerable<MyProject.Models.Employee>
+@{
+    ViewData["Title"] = "Index";
+}
+@* @{
+    bool IsManager = false;
+    Employee member = Context.Session.Get<Employee>("user");
+    if(member != null){ IsManager = true; }
+
+} *@
+@{
+    var manager = Model.FirstOrDefault(u => u.Empid == 2);
+    var teamMembers = Model.Where(u => u.Role.Trim() == "memberql").ToList();
+}
+
+
+
+<ul class="list-unstyled">
+    <li class="media">
+        <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center avatar-lg me-3">
+            <i class="fas fa-hospital-user fs-4"></i>
+        </div>
+        <div class="media-body">
+            <h1>關於我們</h1>
+        </div>
+    </li>
+</ul>
+<img src="~/images/peter.jpg" />
+@* margin vertical-4(0-5) *@
+<div class="row my-4 justify-content-center text-center">
+    <div class="col-12 fs-5 text-secondary">
+        <div class="mb-3">
+            @* <i class="fa-regular fa-star"></i> *@
+            <i class="bi bi-stars"></i>
+        </div>
+        <div class="mb-3">展星醫院以專業與溫度守護生命</div>
+        <div class="mb-3">如星光照亮病人前行的路</div>
+        <div class="mb-3">持續精進醫療品質</div>
+        <div class="mb-3">陪伴每一段康復旅程</div>
+        <div class="mb-3">點亮健康的希望</div>
+        <div>
+            @* <i class="fa-regular fa-star"></i> *@
+            <i class="bi bi-stars"></i>
+        </div>
+    </div>
+    
+</div>
+
+
+<div class="container">
+    <h2 class="mb-4"><i class="fa-solid fa-handshake"></i> 品質管理團隊</h2>
+    
+    <div class="row">
+
+        @if (manager != null)
+        {
+            <div class="col-md-3 mb-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-header text-center" style="background-color: #909FA6;color: white">
+                            <h5 class="mb-0 fw-bold">主任</h5>
+                        </div>
+                        <div class="text-center pt-3">
+                            <img src="~/images/@(manager.Empid).jpg"
+                                 class="rounded-circle border shadow-sm"
+                                 style="width: 120px; height: 120px; object-fit: cover;"
+                                 onerror="this.src='/images/default-avatar.png';">
+                            </div>
+                            <div class="card-body">
+                                <h5 class="text-center mb-3">@manager.Name</h5>
+                                <p class="mb-1"><i class="fas fa-id-card text-primary me-2"></i>編號：@manager.Empid</p>
+                                <p class="mb-1"><i class="fas fa-user-tag text-primary me-2"></i>職稱：@manager.Profession</p>
+                                <p class="mb-1 text-truncate" title="@manager.Email"><i class="fas fa-envelope text-primary me-2"></i>E-mail：@manager.Email</p>
+                                <p class="mb-0"><i class="fas fa-phone text-primary me-2"></i>分機：@manager.Phone</p>
+                            </div>
+                        </div>
+                </div>
+            }
+
+            @foreach (var user in teamMembers)
+            {
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-header text-center" style="background-color: #F5DDAD;">
+                            <h5 class="mb-0 fw-bold">@user.Profession</h5>
+                        </div>
+                        <div class="text-center pt-3">
+                            <img src="~/images/@(user.Empid).jpg"
+                                 class="rounded-circle border shadow-sm"
+                                 style="width: 120px; height: 120px; object-fit: cover;"
+                                 onerror="this.src='/images/default-avatar.png';">
+                            </div>
+                            <div class="card-body">
+                                <h5 class="text-center mb-3">@user.Name</h5>
+                                <p class="small mb-1"><i class="fas fa-id-card text-primary me-2"></i>編號：@user.Empid</p>
+                                <p class="small mb-1"><i class="fas fa-user-tag text-primary me-2"></i>職稱：@user.Profession</p>
+                                <p class="small mb-1 text-truncate" title="@user.Email"><i class="fas fa-envelope text-primary me-2"></i>E-mail：@user.Email</p>
+                                <p class="small mb-0"><i class="fas fa-phone text-primary me-2"></i>分機：@user.Phone</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+

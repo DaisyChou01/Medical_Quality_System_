@@ -1,0 +1,391 @@
+﻿@using MyProject
+@using MyProject.Models
+@model MyProject.Models.ProjectDetailViewModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+
+@{
+    var Deptoptions = ViewBag.DeptOptions as List<string>;
+    var Emps = ViewBag.Employees as List<Employee>;
+}
+
+<style>
+    .tab-content > .tab-pane {
+        display: none;
+    }
+
+    .tab-content > .active {
+        display: block;
+    }
+</style>
+
+<ul class="list-unstyled">
+    <li class="media">
+        <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center avatar-lg me-3">
+            <i class="bi bi-file-earmark-text fs-4"></i>
+        </div>
+        <div class="media-body">
+            <h1>新增專案</h1>
+            <div id="demobtn" class="btn btn-outline-info btn-sm">
+                <i class="fas fa-magic"></i> 自動填入示範內容
+            </div>
+        </div>
+    </li>
+</ul>
+
+<div class="x_panel">
+    @* <div class="x_title">
+        <h4>Horizontal Wizard <small class="text-muted">Bootstrap 5 nav-pills</small></h4>
+        <div class="clearfix"></div>
+    </div> *@
+    <div class="x_content">
+
+        <ul class="nav nav-pills mb-4 justify-content-left" id="hzWizardNav" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="h-step1-tab" data-bs-toggle="pill" data-bs-target="#h-step1" type="button" role="tab" style="font-size:1.5em;color:white;background-color: #b97687;">1. 專案簡介</button>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="h-step2-tab" data-bs-toggle="pill" data-bs-target="#h-step2" type="button" role="tab" style="font-size:1.5em;color:white;background-color: #b97687;">2. 專案摘要</button>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="h-step3-tab" data-bs-toggle="pill" data-bs-target="#h-step3" type="button" role="tab" style="font-size:1.5em;color:white;background-color: #b97687;">3. 專案內容</button>
+        </ul>
+
+        <!-- Step panes記得加上enctype="multipart/form-data"不然回傳的file會null -->
+        <form asp-action="Create" enctype="multipart/form-data" data-parsley-validate class="form-horizontal form-label-left"> 
+            <div asp-validation-summary="All"></div>
+            <!-- Progress pills -->
+            <div class="tab-content" id="hzWizardContent">
+                <div class="tab-pane fade show active" id="h-step1" role="tabpanel" aria-labelledby="h-step1-tab">
+                    <div class="row mb-3">
+                        <label class="col-form-label col-md-3 col-sm-3 label-align">
+                            專案主題<span class="required text-danger" >*</span>
+                        </label>
+                        <div class="col-md-6 col-sm-6">
+                            <input type="text" asp-for="@Model.MainProject.ProjectName" class="form-control" >
+                        </div>
+                        <span asp-validation-for="@Model.MainProject.ProjectName" ></span>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-form-label col-md-3 col-sm-3 label-align">
+                            指標<span class="required text-danger">*</span>
+                        </label>
+                        <div class="col-md-6 col-sm-6">
+                            <input type="text" asp-for="@Model.MainProject.Indicators" class="form-control">
+                        </div>
+                        <span asp-validation-for="@Model.MainProject.Indicators"></span>
+
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-form-label col-md-3 col-sm-3 label-align">
+                            建立者
+                        </label>
+                        @{
+                            Employee user = Context.Session.Get<Employee>("user");
+                            <div class="col-md-6 col-sm-6">
+                                <input type="text"  value="@user.Name" name="CreatorName" class="form-control">
+                            </div>
+                        }
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-form-label col-md-3 col-sm-3 label-align">
+                            建立日期
+                        </label>
+                        <div class="col-md-6 col-sm-6">
+                            <div class="input-group" id="createdate" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                                <input type="text" asp-for="@Model.MainProject.CreateDate" class="form-control" data-td-target="#createdate" value="@DateTime.Now.ToString("yyyy-MM-dd")"
+                                       placeholder="yyyy-MM-dd" required="required" />
+                                <button class="btn btn-outline-secondary" type="button" data-td-target="#createdate" data-td-toggle="datetimepicker" aria-label="Open calendar">
+                                    <i class="fas fa-calendar" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-form-label col-md-3 col-sm-3 label-align">
+                            預計完成日期<span class="required text-danger">*</span>
+                        </label>
+                        <div class="col-md-6 col-sm-6">
+                            <div class="input-group" id="duedate" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                                <input type="text" asp-for="@Model.MainProject.DueDate" class="form-control" data-td-target="#duedate" value="@DateTime.Now.ToString("yyyy-MM-dd")" required="required" />
+                                <button class="btn btn-outline-secondary" type="button" data-td-target="#duedate" data-td-toggle="datetimepicker" aria-label="Open calendar">
+                                    <i class="fas fa-calendar" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-form-label col-md-3 col-sm-3 label-align">團隊成員</label>
+                        <div class="col-md-6 col-sm-6">
+                            <div class="col-md-6">
+
+                                @foreach (string dept in Deptoptions)
+                                {
+                                    @if (dept != "")
+                                    {
+                                        <div class="form-check form-check-inline">
+                                            <input class="dept-radio" type="radio" name="deptGroup" value="@dept" id="radio_@dept">
+                                            <label class="form-check-label">@dept</label>
+                                        </div>
+                                    }
+                                }
+                                <div id="selectContainer" class="mt-2">
+
+                                    @foreach (var dept in Deptoptions)
+                                    {
+                                        @if (dept != "")
+                                        {
+                                            <select id="select_@dept" class="dept-select-group" style="display:none;">
+                                                <option value="">-- 請選擇 @dept 成員 --</option>
+                                                @foreach (Employee emp in Emps.Where(e => e.Dept == dept))
+                                                {
+                                                    <option value="@emp.Empid">@emp.Name (id:@emp.Empid)</option>
+                                                }
+                                            </select>
+                                        }
+                                    }
+                                </div>
+                                <button type="button" class="btn text-white mt-2" style="background-color: #b97687;" onclick="addMember()">加入</button>
+                                <div>
+                                    <h6>已選成員清單：</h6>
+                                    <ul id="memberList">
+                                    </ul>
+                                    <input type="hidden" name="SelectedEmployeeIds" id="hiddenMemberIds" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-theme" data-wz-next>Next</button>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="h-step2" role="tabpanel" aria-labelledby="h-step2-tab">
+                    <div class="row mb-3">
+                        <label class="col-form-label col-md-3 col-sm-3 label-align">
+                            專案摘要<span class="required text-danger">*</span>
+                        </label>
+                        <div class="col-md-6 col-sm-6">
+                            <textarea asp-for="@Model.MainProject.Summary" class="form-control" style="height: 150px; resize: vertical;" ></textarea>
+                        </div>
+                        <span asp-validation-for="@Model.MainProject.Summary"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between gap-2">
+                        <button type="button" class="btn btn-secondary" data-wz-prev>Back</button>
+                        <button type="button" class="btn btn-theme" data-wz-next>Next</button>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="h-step3" role="tabpanel" aria-labelledby="h-step3-tab">
+                    <div class="row mb-3">
+                        <label class="col-form-label col-md-3 col-sm-3 label-align">
+                            Plan<span class="required text-danger">*</span>
+                        </label>
+                        <div class="col-md-6 col-sm-6">
+                            <textarea asp-for="@Model.MainProject.Plan" class="form-control" style="height: 150px; resize: vertical;"></textarea>
+                        </div>
+                        <span asp-validation-for="@Model.MainProject.Plan"></span>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-form-label col-md-3 col-sm-3 label-align">
+                            Do<span class="required text-danger">*</span>
+                        </label>
+                        <div class="col-md-6 col-sm-6">
+                            <textarea asp-for="@Model.MainProject.Do" class="form-control" style="height: 150px; resize: vertical;"></textarea>
+                        </div>
+                        <span asp-validation-for="@Model.MainProject.Do"></span>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-form-label col-md-3 col-sm-3 label-align">
+                            Check<span class="required text-danger">*</span>
+                        </label>
+                        <div class="col-md-6 col-sm-6">
+                            <textarea asp-for="@Model.MainProject.Check" class="form-control" style="height: 150px; resize: vertical;"></textarea>
+                        </div>
+                        <span asp-validation-for="@Model.MainProject.Check"></span>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-form-label col-md-3 col-sm-3 label-align">
+                            Action<span class="required text-danger">*</span>
+                        </label>
+                        <div class="col-md-6 col-sm-6">
+                            <textarea asp-for="@Model.MainProject.Action" class="form-control" style="height: 150px; resize: vertical;"></textarea>
+                        </div>
+                        <span asp-validation-for="@Model.MainProject.Action"></span>
+                    </div>
+
+                    <div>
+                        <input type="file" class="form-control" id="filename" name="file">
+                        <label for="filename">上傳圖片檔案</label>
+                    </div>
+
+                    <div class="d-flex justify-content-between gap-2">
+                        <button type="button" class="btn btn-secondary" data-wz-prev>上一步</button>
+                        <div class="d-flex gap-2">
+                        <button type="submit" name="submitstatus" value="Draft" class="btn btn-success" data-wz-save>儲存</button>
+                        <button type="submit" name="submitstatus" value="Finish" class="btn btn-success" data-wz-finish>完成(送審)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div style="font-size: 1.5em;">
+     <i class="bi bi-file-earmark-text"></i><a asp-action="Index">Back to List</a>
+ </div>
+
+@section MyJS {
+    <script>
+       //設定datepicker的格式
+            document.addEventListener("DOMContentLoaded", function () {
+            const updateDatePickerFormat = function(){
+                const containers = document.querySelectorAll('#createdate');
+                containers.forEach(function(container) {
+                if(container && container._tempusDominus && typeof container._tempusDominus.updateOptions ==='function'){
+                    container._tempusDominus.updateOptions({
+                        localization: {
+                            format: 'yyyy-MM-dd'}
+                        });
+                    };
+                });
+            };
+            setTimeout(updateDatePickerFormat, 0);
+
+        });
+        
+        
+            document.addEventListener("DOMContentLoaded", function () {
+                 const updateDatePickerFormat = function(){
+                     const containers = document.querySelectorAll('#duedate');
+                     containers.forEach(function(container) {
+                     if(container && container._tempusDominus && typeof container._tempusDominus.updateOptions ==='function'){
+                         container._tempusDominus.updateOptions({
+                             localization: {
+                                 format: 'yyyy-MM-dd'}
+                             });
+                         };
+                     });
+                 };
+                 setTimeout(updateDatePickerFormat, 0);
+
+             });
+
+        //看科部Radio選到什麼
+            $(document).ready(function () {
+            $('.dept-radio').on('change', function () {
+                const selectedDept = $(this).val();
+                //console.log("切換科部：" + selectedDept);
+                //隱藏「所有」成員選單
+                $('.dept-select-group').hide();
+                // 顯示「選到」的那一個
+                $("#select_" + selectedDept ).show();
+            });
+        });
+
+        //看選到的成員
+            let selectedIds = [];
+            function addMember() {
+                    const activeSelect = $('.dept-select-group:visible');
+                    const selectedEmpId = activeSelect.val();
+                    const selectedEmpName = activeSelect.find('option:selected').text();
+                    if (!selectedEmpId) {
+                        alert("請先選擇成員");
+                        return;
+                    }
+                        if (selectedIds.includes(selectedEmpId)) {
+                        alert("該成員已在清單中");
+                        return;
+                    }
+
+                    const listItem = `
+                <li class="list-group-item d-flex justify-content-between align-items-center" id="li_${selectedEmpId}">
+                    <span><i class="fas fa-user text-secondary me-2"></i> ${selectedEmpName}</span>
+                    <button type="button" class="btn btn-sm btn-outline-danger border-0" onclick="removeMember('${selectedEmpId}')">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </li>`;
+
+                    $('#memberList').append(listItem);
+
+                        selectedIds.push(selectedEmpId);// 將選取的 empId 加入 selectedIds 陣列
+                    $('#hiddenMemberIds').val(selectedIds.join(','));
+                    }
+            function removeMember(selectedEmpId) {
+                    selectedIds = selectedIds.filter(id => id !== selectedEmpId);
+                    $('#hiddenMemberIds').val(selectedIds.join(','));//更新隱藏欄位的值
+                    $('#li_' + selectedEmpId).remove();
+                    }
+
+         //下一步
+            $(document).ready(function () {
+            $(document).on('click', '[data-wz-next]', function () {
+                const currentPane = $(this).closest('.tab-pane.fade');
+                const nextPane = currentPane.next('.tab-pane.fade');
+
+                if (nextPane.length > 0) {
+                    currentPane.removeClass('show active');
+                    nextPane.addClass('show active');
+
+                    // 同步nav-pills
+                    const nextId = nextPane.attr('id');
+                    $(`#hzWizardNav button[data-bs-target="#${nextId}"]`).tab('show');
+                }
+            });
+
+        //上一步
+            $(document).on('click', '[data-wz-prev]', function () {
+                const currentPane = $(this).closest('.tab-pane.fade');
+                const prevPane = currentPane.prev('.tab-pane.fade');
+
+                if (prevPane.length > 0) {
+                    currentPane.removeClass('show active');
+                    prevPane.addClass('show active');
+
+                    const prevId = prevPane.attr('id');
+                    $(`#hzWizardNav button[data-bs-target="#${prevId}"]`).tab('show');
+                }
+            });
+
+        //Finish
+            $(document).on('click', '[data-wz-finish]', function () {
+                const form = $(this).closest('form');
+
+                //檢查HTML驗證(required等)
+                if (form[0].checkValidity()) {
+                    form.submit(); //一次送出所有步驟的資料
+                } else {
+                    form[0].reportValidity();
+                }
+            });
+        });
+
+        //自動寫入範例
+
+        $(function() {
+            $("#demobtn").on("click", function() {
+                $('#MainProject_ProjectName').val('提升骨科病人床位周轉效能以降低急診暫留人次');
+                $('#MainProject_Indicators').val('急診暫留人次、住院病房佔床率');
+                // $('#h-step1 input[name="CreatorName"]').val('王小明');
+                // $('#h-step1 input[asp-for="MainProject.CreateDate"]').val(new Date().toISOString().split('T')[0]);
+                $('#MainProject_DueDate').val(new Date(Date.now() + 30*24*60*60*1000).toISOString().split('T')[0]);
+                
+                // 模擬選擇第一個科部和成員
+                // $('.dept-radio').first().prop('checked', true).trigger('change');
+                // $('.dept-select-group:visible').val($('.dept-select-group:visible option').eq(1).val());
+                $('#MainProject_Summary').val('本專案聚焦氣管、鼻胃及導尿管之照護品質。經分析，滑脫主因為病人意識不清、膠帶鬆脫與約束不當。P階段設定降低30%滑脫率；D階段導入高黏著膠帶、標準化刻度、落實約束評估、家屬衛教及翻身雙人覆核；C階段透過 Quality Indicator 系統監測趨勢；A階段將對策納入 SOP 並建立異常通報機制，深耕病安文化。');
+                $('#MainProject_Plan').val('現況分析 ：根據 2025/12 至 2026/02 數據，骨科部擴床至 9 床後，ALOS 雖降至 4.2 天，但全院平均佔床率常態性超過 90%。急診 Triage 5 暫留人次從每月 10 人激增至 65 人。關鍵瓶頸： 骨科部周轉雖快，但清床時間與急診收治時間不對稱（Mismatch）。目標設定：指標 A： 急診 5 級病患暫留人次從平均 65 人/月降至 55 人/月。指標 B： 每日上午 11:00 前完成出院清床比率提升至 70%。');
+                $('#MainProject_Do').val('1.實施「早鳥出院」獎勵機制：針對如骨科部等高周轉單位，推動 10:30 前完成出院手續，以利急診病患於中午前遞補床位。2.建立跨科部彈性調床規則：當急診 5 級暫留人數超過 40 人 時，啟動「綠色燈號」預警，由醫務長協調暫時性借調內科部或外科部之預備床。3.流程數位化（與 CoreMVC 站台整合）：在您的系統中增加 「即時清床狀態」 看板，讓急診護理師能即時看到骨科部的病床清理進度。');
+                $('#MainProject_Check').val('1.趨勢監控：定期從資料庫 ER 與 INPT 表進行 JOIN 查詢。檢查「骨科住院人次」增加時，「急診暫留比率」是否開始脫鉤（即住院多但急診不再那麼塞）。2.醫療品質查核：監測 INF 表中林醫師的感染率是否因推動「早鳥出院」加快節奏而波動，確保維持在 7‰。');
+                $('#MainProject_Action').val('1.SOP 標準化：將「跨科部調床準則」正式納入醫院品質管理手冊。2.系統功能固化：在您的 CoreMVC 頁面上，將 「急診暫留人次」 設為紅色警示指標（Threshold Alert），當數據異常時自動發送電子郵件給品質主管與部主任。');
+            });
+        });
+
+
+    </script>
+}

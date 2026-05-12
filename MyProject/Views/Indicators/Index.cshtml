@@ -1,0 +1,148 @@
+﻿@{
+    ViewData["Title"] = "Indicators";
+}
+
+<title>Introduce</title>    <!-- Compiled CSS (includes Bootstrap, Font Awesome, and all vendor styles) -->
+<!-- page content -->
+@* <main class="right_col" role="main" aria-label="Main content"> *@
+   
+<div class="col-md-12">
+    <div class="x_panel">
+        <div class="x_content">
+            <div class="row align-items-center py-3">
+                <div class="col-md-5 col-lg-4">
+                    <div class="rounded overflow-hidden shadow-sm" style="height: 250px;">
+                        <img src="/Images/About.jpg" class="w-100 h-100" style="object-fit: cover;" alt="關於指標">
+                    </div>
+                </div>
+
+                <div class="col-md-7 col-lg-8 ps-md-4">
+                    <h2 class="text-success fw-bold mb-3">從進到醫院的那一刻起，會接觸哪些指標？</h2>
+                    <p class="fs-5 text-muted" style="line-height: 1.6;">
+                        病人從門診、急診到院，當醫師評估有住院需求，會再接觸住院、護理、感染管制等相關指標。<br />
+                        <strong>從這些指標，可以瞭解什麼呢？</strong>
+                    </p>
+                    <div class="row gy-3 mt-2">
+                        <div class="col-sm-4">
+                            <div class="p-2 bg-light rounded text-center border">
+                                <i class="fas fa-check text-success me-2"></i>服務量
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="p-2 bg-light rounded text-center border">
+                                <i class="fas fa-check text-success me-2"></i>照護品質
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="p-2 bg-light rounded text-center border">
+                                <i class="fas fa-check text-success me-2"></i>急診壅塞情形
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="p-2 bg-light rounded text-center border">
+                                <i class="fas fa-check text-success me-2"></i>病床利用情形
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="clearfix"></div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="x_panel">
+            <div class="row">
+                <div class="col-md-6 border-right">
+                    <ul class="list-unstyled timeline">
+                        <li>
+                            <div class="block">
+                                <div class="tags"><a href="/Indicators/OPD" class="tag"><span>門診</span></a></div>
+                                <div class="block_content">
+                                    <h2 class="title"><a>門診人次</a></h2>
+                                    <p class="excerpt">計算定義：門診掛號後，實際就診之門診人次累計(包含自費)</p>
+                                </div>
+                                <div class="block_content">
+                                    <h2 class="title"><a>初診人次</a></h2>
+                                    <p class="excerpt">計算定義：門診掛號後，實際就診之門診人次累計(包含自費)，且初次至本院就診者</p>
+                                </div>
+                                <div class="block_content">
+                                    <h2 class="title"><a>初診率</a></h2>
+                                    <p class="excerpt">計算定義：初診人次 / 門診人次 * 100%</p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <ul class="list-unstyled timeline">
+                        <li>
+                            <div class="block">
+                                <div class="tags"><a href="/Indicators/ER" class="tag"><span>急診</span></a></div>
+                                <div class="block_content">
+                                    <h2 class="title"><a>急診人次</a></h2>
+                                    <p class="excerpt">計算定義：於急診掛號且實際完成就診之人次</p>
+                                </div>
+                                <div class="block_content">
+                                    <h2 class="title"><a>急診暫留人次</a></h2>
+                                    <p class="excerpt">計算定義：暫留超過6小時(含)以上之實際完成就診人次</p>
+                                </div>
+
+                                <div class="block_content">
+                                    <h2 class="title"><a>急診轉一般病房住院比率</a></h2>
+                                    <p class="excerpt">計算定義：於急診掛號且轉一般病床之實際完成就診人次 / 急診人次 * 100%</p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+
+            <div class="row justify-content-center mt-3">
+                <div class="col-md-8">
+                    <ul class="list-unstyled timeline">
+                        <li>
+                            <div class="block">
+                                <div class="tags"><a href="/Indicators/INPT" class="tag"><span>住院</span></a></div>
+                                <div class="block_content">
+                                    <h2 class="title">
+                                        <a>住院人次</a>
+                                    </h2>
+                                    <p class="excerpt">計算定義：採用算進不算出原則，計算本院住院人次
+                                    </p>
+                                </div>
+                                <div class="block_content">
+                                    <h2 class="title"><a>住院人日</a></h2>
+                                    <p class="excerpt">
+                                        計算定義：<img src="/images/累加.jpg" style="height:25px; vertical-align:middle;" /> (每日零時住院人數 + 當日住出院人數)
+                                    </p>
+                                </div>
+                                <div class="block_content">
+                                    <h2 class="title">
+                                        <a>一般病床佔床率</a>
+                                    </h2>
+                                    <p class="excerpt">計算定義：一般病床總住院人次 / (病床數 * 該月日數) * 100%
+                                    </p>
+                                </div>
+                                <div class="block_content">
+                                    <h2 class="title">
+                                        <a>一般病床平均住院天數</a>
+                                    </h2>
+                                    <p class="excerpt">計算定義：總住人日院 / 總住院人次
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="clearfix"></div>
+        </div>
+    </div>
+</div>
+

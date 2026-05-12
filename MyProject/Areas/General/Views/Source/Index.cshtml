@@ -1,0 +1,141 @@
+﻿@model IEnumerable<MyProject.Models.Product>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/General/Views/Shared/_Layout.cshtml";
+}
+
+<title>Product</title>
+
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                <div class="position-relative h-100">
+                    <img class="img-fluid position-absolute w-100 h-100" src="~/Images/About.jpg" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <h4 class="section-title bg-white text-start text-primary pe-3">從進到醫院的那一刻起，會接觸哪些指標？</h4>
+                    <p class="mb-2">病人從門診、急診到院，當醫師評估有住院需求，會再接觸住院、護理、感染管制等相關指標。</p>
+                    <p>一、從這些指標，可以瞭解什麼呢？</p>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>服務量</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>照護品質</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>急診壅塞情形</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>病床利用情形</p>
+                        </div>
+                        <br />
+                    <p class="mb-4">二、可以在哪裡看到公開指標資料呢？</p>
+                    <div class="col-sm-6">
+                        <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i><a href="https://med.nhi.gov.tw/ihqe0000/index_pep.html">全民健康保險醫療品質資訊公開網</a></p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i><a href="https://data.gov.tw/dataset/130867">政府資料開放平臺</a></p>
+                    </div>
+                    @* <a class="btn btn-primary py-3 px-5 mt-2" href="">Read More</a> *@
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<!-- Courses Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h6 class="section-title bg-white text-center text-primary px-3">Books</h6>
+            <h1 class="mb-5">書籍資源</h1>
+        </div>
+
+        
+            <div class="row g-4 justify-content-center">
+           @foreach (var item in Model) 
+    {
+        <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+            <div class="course-item bg-light">
+                <div class="position-relative overflow-hidden">
+                    <img class="img-fluid" src="~/bookloads/@item.Image" alt="">
+                </div>
+
+                <div class="text-center p-4 pb-0">
+                    <h3 class="mb-2" style="letter-spacing: 1px;">@item.Pname</h3>
+                    
+                    <div class="book-details" style="letter-spacing: 1px; line-height: 1.2;">
+                        <p class="text-primary fw-bold mb-2">價格：NT$ @item.Price</p>
+                        <p class="mb-1 text-muted">作者：@item.Author</p>
+                        <p class="mb-4 text-muted">出版社：@item.Publisher</p>
+                    </div>
+            <form asp-area="General" asp-controller="Source" asp-action="AddToCart" method="post">
+                @* <form action="/General/Source/AddToCart" method="post"> *@
+                    @* <div class="input-group quantity mb-5" style="width: 100px;">
+                        <div class="input-group-btn">
+                            <button class="btn btn-sm btn-minus rounded-circle bg-light border" onclick="return false;" >
+                                <i class="fa fa-minus"></i>
+                            </button>
+                        </div>
+                        <input type="text" class="form-control form-control-sm text-center border-0" value="1" name="amount">
+                        <div class="input-group-btn">
+                            <button class="btn btn-sm btn-plus rounded-circle bg-light border" onclick="return false;">
+                                <i class="fa fa-plus"></i>
+                            </button>
+                        </div>
+                    </div> *@
+
+                <div class="input-group quantity mb-3 mx-auto" style="width: 120px;">
+                    <div class="input-group-btn">
+                        <button type="button" class="btn btn-sm btn-minus rounded-circle bg-light border">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                    </div>
+                    <input type="number" class="form-control form-control-sm text-center border-0 qty-input" value="1" min="1" name="amount">
+                    <div class="input-group-btn">
+                        <button type="button" class="btn btn-sm btn-plus rounded-circle bg-light border">
+                            <i class="fa fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                    <input type="hidden" value="@item.Pid" name="pid"/>
+                    <button class="btn btn-secondary rouded-pill px-4 py-2 mb-4">
+                        <i class="fas fa-cart-arrow-down"></i> 加入購物車
+                    </button>
+            </form>
+                </div>
+            </div>
+        </div>
+    }
+            </div>
+    </div>
+</div>
+<!-- Courses End -->
+
+@section MyJs{
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                // 監聽所有加號按鈕
+                document.querySelectorAll('.btn-plus').forEach(button => {
+                    button.addEventListener('click', function () {
+                        let input = this.closest('.quantity').querySelector('.qty-input');
+                        input.value = parseInt(input.value) + 1;
+                    });
+                });
+
+                // 監聽所有減號按鈕
+                document.querySelectorAll('.btn-minus').forEach(button => {
+                    button.addEventListener('click', function () {
+                        let input = this.closest('.quantity').querySelector('.qty-input');
+                        if (parseInt(input.value) > 1) {
+                            input.value = parseInt(input.value) - 1;
+                        }
+                    });
+                });
+            });
+        </script>
+}

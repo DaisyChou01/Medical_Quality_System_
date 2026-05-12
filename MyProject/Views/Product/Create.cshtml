@@ -1,0 +1,79 @@
+﻿@model MyProject.Models.Product
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<title>Create</title>
+
+    <div class="row">
+	<div class="col-md-12 col-sm-12">
+		<div class="x_panel">
+			<div class="x_title">
+				<h4>新增書籍</h4>
+				@* <ul class="nav navbar-right panel_toolbox">
+					<li><a class="collapse-link"><i class="fas fa-chevron-up"></i></a>
+					<li class="dropdown">
+						<a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><i class="fas fa-wrench"></i></a>
+						<ul class="dropdown-menu" role="menu">
+							<li><a class="dropdown-item" href="#">Settings 1</a>
+							<li><a class="dropdown-item" href="#">Settings 2</a>
+						</ul>
+					<li><a class="btn-btn-close-link"><i class="fas fa-times"></i></a>
+				</ul>
+				<div class="clearfix"></div> *@
+			</div>
+		<div class="x_content">
+		<br />
+		<form asp-action="Create" enctype="multipart/form-data" id="demo-form2" data-parsley-validate class="form-horizontal form-label-left">
+
+		<div class="row mb-3">
+			<label class="col-form-label col-md-3 col-sm-3 label-align" for="name">書名</label>
+			<div class="col-md-6 col-sm-6">
+				<input type="text" class="form-control" asp-for="Pname">
+				@* <div id="first-name-help" class="form-text">Enter your first name</div> *@
+			</div>
+		</div>
+		<div class="row mb-3">
+			<label class="col-form-label col-md-3 col-sm-3 label-align" for="price">價格</label>
+			<div class="col-md-6 col-sm-6">
+				<input type="text" class="form-control" asp-for="Price">
+			</div>
+		</div>
+		<div class="row mb-3">
+			<label class="col-form-label col-md-3 col-sm-3 label-align" for="author">作者</label>
+			<div class="col-md-6 col-sm-6">
+				<input type="text" class="form-control" asp-for="Author">
+			</div>
+		</div>
+		<div class="row mb-3">
+			<label class="col-form-label col-md-3 col-sm-3 label-align" for="publisher">出版社</label>
+			<div class="col-md-6 col-sm-6">
+				<input type="text" class="form-control" asp-for="Publisher">
+			</div>
+		</div>
+		<div class="row mb-3">
+			<label class="col-form-label col-md-3 col-sm-3 label-align" for="image">書籍圖片</label>
+			<div class="col-md-6 col-sm-6">
+				<input type="file" class="form-control" id="imageUpload" name="file">
+			</div>
+		</div>
+
+		<div class="ln_solid"></div>
+		<div class="row mb-3">
+			<div class="col-md-6 col-sm-6 offset-md-3">
+				<div class="d-grid gap-2 d-md-flex justify-content-md-start">
+					<a asp-controller="Product" asp-action="Index" class="btn btn-outline-secondary">取消</a>
+					<button type="submit" class="btn btn-success">新增</button>
+				</div>
+			</div>
+		</div>
+
+		</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+

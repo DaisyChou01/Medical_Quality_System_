@@ -1,0 +1,339 @@
+﻿@model MyProject.Models.MultiDashboardViewModel
+@{
+    ViewData["Title"] = "Multi";
+}
+@{
+    var options = ViewBag.YMOptions as List<string>;
+}
+@{
+    var deptoptions = ViewBag.DeptOptions as List<string>;
+}
+
+<title>Multi</title>
+
+<ul class="list-unstyled">
+    <li class="media">
+        <div class="bg-info text-white rounded-circle d-flex align-items-center justify-content-center avatar-lg me-3">
+            <i class="fas fa-chart-line fs-4"></i>
+        </div>
+        <div class="media-body">
+            <h1>整合指標分析</h1>
+        </div>
+    </li>
+</ul>
+<p>
+    <div class="col-12">
+        <form asp-action="Multi" method="post" class="filter d-flex align-items-center justify-content-end gap-2">
+            <div class="input-group" style="max-width: 150px;">
+                <select name="startdate" class="form-select">
+                    @foreach (string opt in options)
+                    {
+                        <option value="@opt" selected="@(opt == ViewBag.SelectedStart ? "selected" : null)">@opt</option>
+                    }
+                </select>
+                <span class="input-group-text">
+                    <i class="fas fa-calendar"></i>
+                </span>
+            </div>
+
+            <span class="mx-1" style="font-size: 1.5em;"> 至 </span>
+
+            <div class="input-group" style="max-width: 150px;">
+                <select name="enddate" class="form-select">
+                    @foreach (string opt in options)
+                    {
+                        <option value="@opt" selected="@(opt == ViewBag.SelectedEnd ? "selected" : null)">@opt</option>
+                    }
+                </select>
+                <span class="input-group-text">
+                    <i class="fas fa-calendar"></i>
+                </span>
+            </div>
+            <span> </span>
+            <div class="col-auto ">
+                <label class="mx-1" style="font-size: 1.5em;">科部：</label>
+            </div>
+            <div class="input-group" style="max-width: 150px;">
+                <select name="deptname" class="form-select">
+                    @foreach (string dept in deptoptions)
+                    {
+                        <option value="@dept" selected="@(dept == ViewBag.SelectedDept ? "selected" : null)">@dept</option>
+                    }
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-sm btn-outline-secondary ms-2">
+                <i class="fas fa-sync-alt"></i> 查詢
+            </button>
+        </form>
+        
+    </div>
+</p>
+
+<div class="row">
+    <div class="col-6">
+        <div class="dashboard_graph">
+            <a href="@Url.Action("OPD", "Indicators")">
+                <div class="row">
+                    <div class="col-md-6"><h3>門診人次</h3></div>
+                    <div class="chart-box" style="height:250px; margin-bottom:10px;">
+                        <canvas id="chartTotal"></canvas>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="col-6">
+        <div class="dashboard_graph">
+            <a href="@Url.Action("OPD", "Indicators")">
+                <div class="row">
+                    <div class="col-md-6"><h3>門診初診率</h3></div>
+                    <div class="chart-box" style="height:250px; margin-bottom:10px;">
+                        <canvas id="chartRate"></canvas>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-6">
+        <div class="dashboard_graph">
+            <a href="@Url.Action("INPT", "Indicators")">
+                <div class="row">
+                    <div class="col-md-6"><h3>住院人次</h3></div>
+                    <div class="chart-box" style="height:250px; margin-bottom:10px;">
+                        <canvas id="chartVisits"></canvas>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="col-6">
+        <div class="dashboard_graph">
+            <a href="@Url.Action("INPT", "Indicators")">
+                <div class="row">
+                    <div class="col-md-6"><h3>住院人日</h3></div>
+                    <div class="chart-box" style="height:250px; margin-bottom:10px;">
+                        <canvas id="chartBeddays"></canvas>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-6">
+        <div class="dashboard_graph">
+            <a href="@Url.Action("INPT", "Indicators")">
+                <div class="row">
+                    <div class="col-md-6"><h3>一般病房平均住院日</h3></div>
+                    <div class="chart-box" style="height:250px; margin-bottom:10px;">
+                        <canvas id="chartAlos"></canvas>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="col-6">
+        <div class="dashboard_graph">
+            <a href="@Url.Action("INPT", "Indicators")">
+                <div class="row">
+                    <div class="col-md-6"><h3>一般病房佔床率</h3></div>
+                    <div class="chart-box" style="height:250px; margin-bottom:10px;">
+                        <canvas id="chartOccrate"></canvas>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+<br />
+<div>
+    <h4><strong>★ 急診指標為全院資料，不分科</strong></h4>
+</div>
+
+<div class="row">
+    <div class="col-6">
+        <div class="dashboard_graph">
+            <a href="@Url.Action("ER", "Indicators")">
+                <div class="row">
+                    <div class="col-md-6"><h3>急診人次</h3></div>
+                    <div class="chart-box" style="height:250px; margin-bottom:10px;">
+                        <canvas id="chartERVisits"></canvas>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="col-6">
+        <div class="dashboard_graph">
+            <a href="@Url.Action("ER", "Indicators")">
+                <div class="row">
+                    <div class="col-md-6"><h3>急診暫留人次</h3></div>
+                    <div class="chart-box" style="height:250px; margin-bottom:10px;">
+                        <canvas id="chartBordings"></canvas>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-6">
+        <div class="dashboard_graph">
+            <a href="@Url.Action("ER", "Indicators")">
+                <div class="row">
+                    <div class="col-md-6"><h3>急診轉一般病房比率</h3></div>
+                    <div class="chart-box" style="height:250px; margin-bottom:10px;">
+                        <canvas id="chartAdmissionRate"></canvas>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+
+
+<script type="text/javascript">
+
+    //取資料
+    function initializeDashboardCharts() {
+    const datalabels = @Html.Raw(Json.Serialize(Model.OpdTrend.Select(x => x.YM)));
+    const totalData = @Html.Raw(Json.Serialize(Model.OpdTrend.Select(x => x.TotalVisits)));
+    const rateData = @Html.Raw(Json.Serialize(Model.OpdTrend.Select(x => x.FirstVisitRate)));
+
+    const invisitsData = @Html.Raw(Json.Serialize(Model.InptTrend.Select(x => x.TotalInVisits)));
+    const beddaysData = @Html.Raw(Json.Serialize(Model.InptTrend.Select(x => x.TotalBeddays)));
+    const alosData = @Html.Raw(Json.Serialize(Model.InptTrend.Select(x => x.ALOS)));
+    const occrateData = @Html.Raw(Json.Serialize(Model.InptTrend.Select(x => x.OccRate)));
+
+    const ervisitsData = @Html.Raw(Json.Serialize(Model.ERTrend.Select(x => x.TotalERVisits)));
+    const bordingsData = @Html.Raw(Json.Serialize(Model.ERTrend.Select(x => x.TotalBordings)));
+    const AdmissionData = @Html.Raw(Json.Serialize(Model.ERTrend.Select(x => x.AdmissionRate)));
+
+    //共用Chart設定
+    const commonOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+    legend: {
+    display: true,
+    position: 'top',
+    align: 'center',
+    labels: {
+    boxHeight: 2,
+    padding: 15,
+    font: { size: 14}
+    }
+    }
+    },
+    scales: {
+    x: { grid: { display: false } ,ticks: {autoSkip: false}},
+    y: { beginAtZero: true }
+    }
+
+    // onClick: (event, elements, chart) => {
+    // if (elements.length > 0) {
+    // const firstPoint = elements[0];
+
+    // const index = firstPoint.index;
+    // const datasetIndex = firstPoint.datasetIndex;
+
+    // const label = chart.data.labels[index];
+    // const value = chart.data.datasets[datasetIndex].data[index];
+
+    // console.log('X 軸(YearMonth):', label);
+    // console.log('數值:', value);
+
+    // updateDeptBarChart(label);
+    // }
+    // }
+    };
+
+
+    //門診人次Line Chart
+    new Chart(document.getElementById('chartTotal'), {
+    type: 'line',
+    data: { labels: datalabels, datasets: [{ label: '趨勢圖(人次)', data: totalData, borderColor: '#58a1c7', backgroundColor: '#58a1c7', tension: 0.4,pointRadius:5,pointHoverRadius: 6 }] },
+    options: commonOptions
+    });
+
+    //初診率Line Chart
+    new Chart(document.getElementById('chartRate'), {
+    type: 'line',
+    data: { labels: datalabels, datasets: [{ label: '趨勢圖(%)', data: rateData, borderColor: '#58a1c7', backgroundColor: '#58a1c7', tension: 0.4,pointRadius:5,pointHoverRadius: 6}] },
+    options: commonOptions, scales: { y: { min: 0, max: 100 } }
+    });
+
+    //住院人次Line Chart
+    new Chart(document.getElementById('chartVisits'), {
+    type: 'line',
+    data: { labels: datalabels, datasets: [{ label: '趨勢圖(人次)', data: invisitsData, borderColor: '#6da38d', backgroundColor: '#6da38d', tension: 0.4,pointRadius:5,pointHoverRadius: 6 }] },
+    options: commonOptions
+    });
+
+    //住院人日Line Chart
+    new Chart(document.getElementById('chartBeddays'), {
+    type: 'line',
+    data: { labels: datalabels, datasets: [{ label: '趨勢圖(人日)', data: beddaysData, borderColor: '#6da38d', backgroundColor: '#6da38d', tension: 0.4,pointRadius:5,pointHoverRadius: 6 }] },
+    options: commonOptions
+    });
+
+    //一般病房平均住院日Line Chart
+    new Chart(document.getElementById('chartAlos'), {
+    type: 'line',
+    data: { labels: datalabels, datasets: [{ label: '趨勢圖(日)', data: alosData, borderColor: '#6da38d', backgroundColor: '#6da38d', tension: 0.4,pointRadius:5,pointHoverRadius: 6 }] },
+    options: commonOptions
+    });
+
+    //一般病房占床率Line Chart
+    new Chart(document.getElementById('chartOccrate'), {
+    type: 'line',
+    data: { labels: datalabels, datasets: [{ label: '趨勢圖(%)', data: occrateData, borderColor: '#6da38d', backgroundColor: '#6da38d', tension: 0.4,pointRadius:5,pointHoverRadius: 6 }] },
+    options: commonOptions
+    });
+
+    //急診人次
+    new Chart(document.getElementById('chartERVisits'), {
+    type: 'line',
+    data: { labels: datalabels, datasets: [{ label: '趨勢圖(人次)', data: ervisitsData, borderColor: '#e6af75', backgroundColor: '#e6af75', tension: 0.4,pointRadius:5,pointHoverRadius: 6 }] },
+    options: commonOptions
+    });
+    //暫留人次Line Chart
+    new Chart(document.getElementById('chartBordings'), {
+    type: 'line',
+    data: { labels: datalabels, datasets: [{ label: '趨勢圖(人次)', data: bordingsData, borderColor: '#e6af75', backgroundColor:'#e6af75', tension: 0.4,pointRadius:5,pointHoverRadius: 6}] },
+    options: commonOptions
+    });
+
+    //轉一般病房比率Line Chart
+    new Chart(document.getElementById('chartAdmissionRate'), {
+    type: 'line',
+    data: { labels: datalabels, datasets: [{ label: '趨勢圖(%)', data: AdmissionData, borderColor: '#e6af75', backgroundColor: '#e6af75', tension: 0.4,pointRadius:5,pointHoverRadius: 6}] },
+    options: commonOptions
+    });
+
+
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+    function waitForChart() {
+    if (typeof window.Chart !== 'undefined') {
+    initializeDashboardCharts();
+    } else {
+    setTimeout(waitForChart, 50);
+    }
+    }
+    waitForChart();
+    });
+</script>
+
+

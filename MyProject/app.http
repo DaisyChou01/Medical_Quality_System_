@@ -1,0 +1,15 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+
+@host https://localhost:7274
+
+###
+GET {{host}}/api/ForInLine?startYM=202401&endYM=202412&deptname=骨科部
+
+###
+GET {{host}}/api/ForYM
+
+###
+GET {{host}}/api/ForInTable?yearmonth=202602&deptname=骨科部
+
+###
+GET {{host}}/api/ForDept

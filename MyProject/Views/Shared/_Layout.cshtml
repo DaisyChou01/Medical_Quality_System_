@@ -1,0 +1,275 @@
+﻿@using MyProject;
+@using MyProject.Models;
+@inject MyProject.Models.MyProjectContext _context
+
+@functions {
+    string IsActive(string controller, string action)
+    {
+        var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+        var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+
+        return (controller == currentController && action == currentAction)
+            ? "active"
+            : "";
+    }
+}
+
+@{
+    bool IsAdmin = false;
+    bool IsManager = false;
+    bool IsMemberql = false;
+    bool IsMemberer = false;
+    bool IsMemberad = false;
+    int noticeCount = 0;
+    Employee member = Context.Session.Get<Employee>("user");
+    if (member != null) //有登入
+    {
+        IsAdmin = member.Role == "Admin";
+        IsManager = member.Role == "manager";
+        IsMemberql = member.Role == "memberql";
+        IsMemberer = member.Role == "memberer";
+        IsMemberad = member.Role == "memberad";
+
+    }
+    if (IsManager)
+    {
+        noticeCount = _context.Projects.Count(n => n.Status == "待審核");
+    }
+}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <!-- Meta, title, CSS, favicons, etc. -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Security Headers -->
+    @* <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com; img-src 'self' data: https: blob:; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; connect-src 'self' ws: wss: http://localhost:* https://api.example.com https://*.googleapis.com; frame-src 'self' https://www.youtube.com https://player.vimeo.com; media-src 'self' https: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;"> *@
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+    <link rel="icon" href="~/images/favicon-MKOy-Ij9.svg" type="image/svg+xml">
+    <link rel="icon" href="~/images/favicon-32x32-DNswvxBf.svg" type="image/svg+xml" sizes="32x32">
+    <link rel="icon" href="~/images/favicon-16x16-DGdI_2nD.svg" type="image/svg+xml" sizes="16x16">
+    <link rel="icon" href="~/images/favicon-CgtaKUTA.ico" type="image/x-icon">
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="~/images/apple-touch-icon-B3icgaC5.svg" sizes="180x180">
+
+    <!-- Android/Chrome -->
+    <link rel="manifest" href="~/assets/site-c0vIUBr5.webmanifest">
+
+    <!-- Theme colors -->
+    <meta name="theme-color" content="rgb(42, 63, 84)">
+    <meta name="msapplication-TileColor" content="rgb(42, 63, 84)">
+
+    <!-- Vite Entry Point - will bundle all styles -->
+    <script type="module" crossorigin src="~/js/general_elements-yAeyhtIL.js"></script>
+    <script type="module" crossorigin src="~/js/init-D5IsrKHi.js"></script>
+    <script type="module" crossorigin src="~/js/purify.es-BRHCahJ2.js"></script>
+    <script type="module" crossorigin src="~/js/security-ChJmw7QZ.js"></script>
+    <script type="module" crossorigin src="~/js/vendor-forms-D6CN7hwi.js"></script>
+    <script type="module" crossorigin src="~/js/vendor-core-BT4uIdWA.js"></script>
+    <script type="module" crossorigin src="~/js/vendor-chartjs-CYXIErbJ.js"></script>
+    <script type="module" crossorigin src="~/js/vendor-echarts-StCE5iYv.js"></script>
+    <script type="module" crossorigin src="~/js/vendor-maps-BJwRIiSq.js"></script>
+    <script type="module" crossorigin src="~/js/vendor-utils-Dh0SF7sI.js"></script>
+    <script type="module" crossorigin src="~/js/leaflet-Bpjl05x6.js"></script>
+    <script type="module" crossorigin src="~/js/cropper.esm.raw-DzEsIoGD.js"></script>
+    <script type="module" crossorigin src="~/js/vendor-tables-DIbuWG0o.js"></script>
+    <script type="module" crossorigin src="~/js/vendor-tables-ext-DMPMXtnR.js"></script>
+    <script type="module" crossorigin src="~/js/jszip.min-L5cOyPjv.js"></script>
+    <script type="module" crossorigin src="~/js/logger-Be_Z8RZp.js"></script>
+    <script type="module" crossorigin src="~/js/weather-Ct08YIQS.js"></script>
+    <script type="module" crossorigin src="~/js/maps-BeMbCYE1.js"></script>
+    <script type="module" crossorigin src="~/js/echarts-25rKvd0m.js"></script>
+    <script type="module" crossorigin src="~/js/main-minimal-Dwi1NiQo.js"></script>
+    <link rel="stylesheet" crossorigin href="~/assets/init-D0sYx77r.css">
+    <link rel="stylesheet" crossorigin href="~/assets/leaflet-CIGW-MKW.css">
+    <link rel="stylesheet" crossorigin href="~/assets/cropper.esm-DZN8WQKX.css">
+    <link rel="stylesheet" crossorigin href="~/assets/choices-CINgOKWX.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
+    <style>
+        .nav-item > .btn-outline-info:hover {
+            color: white !important;
+        }
+    </style>
+
+    @RenderSection("MyCSS", false)
+
+</head>
+
+<body class="nav-md page-index">
+    <div class="container body">
+        <div class="main_container">
+
+            <aside class="col-md-3 left_col" aria-label="Sidebar navigation">
+                <div class="left_col scroll-view">
+                    <div class="navbar nav_title border-0">
+                        <a href="/Home/Index" class="site_title">
+                            <i class="far fa-hospital" style="background: none; border: none; border-radius: 0; padding: 0;"></i> 展星醫院
+                            @* alt="A-Team Hospital!" class="logo-full logo-main" loading="lazy"> *@
+                        </a>
+                    </div>
+                    <div class="clearfix"></div>
+                    <!-- sidebar menu -->
+                    <div id="sidebar-menu" class="main_menu_side hidden-print main_menu">
+                        <div class="menu_section">
+                            @* <h3>General</h3> *@
+                            <ul class="nav side-menu">
+                                @* <li><a href="https://dashboardpack.com/?utm_source=gentelella&utm_medium=sidebar&utm_campaign=premium" target="_blank"><i class="bi bi-stars"></i> Go Pro <span class="badge bg-warning">Pro</span></a></li> *@
+                                <li>
+                                    <a href="/Home/Index"><i class="bi bi-stars"></i> 最新消息 <span class="badge bg-danger">Hot</span> </a>
+                                </li>
+                                <li>
+                                    <a href="/Indicators/Index"><i class="fas fa-info-circle"></i> 認識指標 </a>
+                                </li>
+                                @if (IsAdmin || IsManager)
+                                {
+                                <li>
+                                    <a href="/Home/OverallView"><i class="bi bi-bar-chart"></i> 指標總覽 </a>
+                                </li>
+                                }
+                                @if(IsAdmin){
+                                <li>
+                                    <a href="/Event/Index"><i class="fas fa-bell"></i> 異常通知 </a>
+                                </li>
+                                }
+                                @if(IsManager){
+                                <li>
+                                    <a href="/Event/EventResult"><i class="fas fa-bell"></i> 異常指標 </a>
+                                </li>
+                                }
+                                
+                                @if (IsAdmin || IsManager || IsMemberql || IsMemberer || IsMemberad){
+                                <li>
+                                    <a><i class="fas fa-ambulance"></i> 服務類型 <span class="bi bi-chevron-down"></span></a>
+                                <ul class="nav child_menu">
+                                    @if(IsAdmin || IsManager || IsMemberql){
+                                        <li><a href="/Indicators/OPD">門診指標</a></li>
+                                    }
+                                    @if(IsAdmin || IsManager || IsMemberad){
+                                        <li><a href="/Indicators/INPT">住院指標</a></li>
+                                    }
+                                    @if(IsAdmin || IsManager || IsMemberer){
+                                        <li><a href="/Indicators/ER">急診指標</a></li>
+                                    }
+                                </ul>
+                                </li>
+                                }
+                                @if (IsAdmin || IsManager || IsMemberql || IsMemberer || IsMemberad){
+                                <li>
+                                    <a><i class="fas fa-database"></i> 進階分析 <span class="bi bi-chevron-down"></span></a>
+                                    <ul class="nav child_menu">
+                                        @if(IsAdmin || IsManager || IsMemberql){
+                                        <li><a href="/Combine/Index">科部門診分析</a></li>
+                                        }
+                                        @if(IsAdmin || IsManager || IsMemberad){
+                                        <li><a href="/Combine/Inpt">科部住院分析</a></li>
+                                        }
+                                        @if(IsAdmin || IsManager){
+                                        <li><a href="/Combine/Multi">整合指標分析</a></li>
+                                        }
+                                    </ul>
+                                </li>
+                                }
+                                
+                                
+                                @if (member != null)
+                                {
+                                <li>
+                                <a href="javascript:void(0);"><i class="bi bi-file-earmark-text"></i> 專案管理 <span class="badge bg-success">New</span><span class="bi bi-chevron-down"></span></a>
+                                    <ul class="nav child_menu">
+                                        <li><a href="/Project/Index">專案列表</a></li>
+                                        @if(IsManager){
+                                        <li><a href="/Project/ReviewList">審核清單 (@noticeCount 個待審核專案)</a></li>
+                                    }
+                                    </ul>
+                                </li>
+                                }
+                                @if (IsAdmin)
+                                    { 
+                                 <li>
+                                     <a href=""><i class="fas fa-university"></i> 資源管理 <span class="bi bi-chevron-down"></span></a>
+                                     <ul class="nav child_menu">
+                                         <li><a href="/Product/Index">書籍列表</a></li>
+                                         <li><a href="/Product/ShopList">購買列表</a></li>
+                                     </ul>
+                                 </li>                
+                                    } 
+                                <li>
+                                    <a href="/About/Index"><i class="fas fa-heart"></i> 關於我們 </a>
+                                </li>
+                                <li>
+                                    <a href="/General/Home/Index"><i class="fa-solid fa-globe"></i>外部網站</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- /sidebar menu -->
+                    </div>
+                </div>
+            </aside>
+            <!-- top navigation -->
+            <div class="top_nav">
+                <div class="nav_menu d-flex align-items-center justify-content-between">
+                    <div class="nav toggle">
+                        <a id="menu_toggle"><i class="fas fa-bars"></i></a>
+                    </div>
+                    <nav class="nav navbar-nav ms-auto">
+                        <ul class="navbar-right d-flex align-items-center gap-3 pe-3">
+                            @{
+                                if (member != null)
+                                {
+                                    <li class="nav-item dropdown">
+                                        <a href="#" class="user-profile dropdown-toggle btn btn-outline-secondary rounded-pill px-3"
+                                           id="navbarDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <img src="~/images/@(member.Empid).jpg"
+                                             alt="Profile Picture"
+                                             class="profile-avatar rounded-circle"
+                                             loading="lazy"> Hello, @member.Name
+                                        </a>
+                                        <div class="dropdown-menu dropdown-menu-end dropdown-usermenu shadow" aria-labelledby="navbarDropdown">
+                                            <a class="dropdown-item" href="/User/Index">
+                                                <i class="fas fa-id-card float-end"></i> 個人檔案
+                                            </a>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item" href="/Account/Logout">
+                                                <i class="fas fa-sign-out-alt float-end"></i> 登出
+                                            </a>
+                                        </div>
+                                    </li>
+                                }
+                                else
+                                {
+                                    <li class="nav-item">
+                                        <a href="/Account/Login" class="btn btn-outline-info rounded-pill py-2 px-4">
+                                            <i class="fas fa-sign-in-alt"></i> 請登入
+                                        </a>
+                                    </li>
+                                }
+                            }
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+            <main class="right_col" role="main">
+                @RenderBody()
+            </main>
+
+            <footer>
+                <div class="float-end">
+                網站內容為 <i class="far fa-hospital" ></i>展星醫院 所有,未經授權禁止轉載。
+                </div>
+                <div class="clearfix"></div>
+            </footer>
+
+        </div> @* end main_container *@
+    </div> @* end container body *@
+    <script src="~/lib/jquery/jquery.js"></script>
+    @RenderSection("MyJS", false)
+
+</body>
+</html>

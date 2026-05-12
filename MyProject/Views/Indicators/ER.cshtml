@@ -1,0 +1,297 @@
+﻿@model IEnumerable<MyProject.Models.ERSummary>
+@{
+    ViewData["Title"] = "ER";
+}
+
+@{
+    var options = ViewBag.YearMonthOptions as List<string>;
+}
+
+<title>ER</title>
+
+<ul class="list-unstyled">
+    <li class="media">
+        <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center avatar-lg me-3">
+            <i class="fas fa-chart-line fs-4"></i>
+        </div>
+        <div class="media-body">
+            <h1>急診指標分析</h1>
+        </div>
+    </li>
+</ul>
+<script src="~/js/Chart.js"></script>
+<script src="~/js/utils.js"></script>
+<p>
+    <div class="col-12">
+        <form asp-action="ER" method="post" class="filter d-flex align-items-center justify-content-end gap-2">
+            <div class="input-group" style="max-width: 150px;">
+                <select name="startdate" class="form-select">
+                    @foreach (string opt in options)
+                    {
+                        <option value="@opt" selected="@(opt == ViewBag.SelectedStart ? "selected" : null)">@opt</option>
+                    }
+                </select>
+                <span class="input-group-text">
+                    <i class="fas fa-calendar"></i>
+                </span>
+            </div>
+
+            <span class="mx-1" style="color: darkgrey; font-size: 1.5em;"> 至 </span>
+
+            <div class="input-group" style="max-width: 160px;">
+                <select name="enddate" class="form-select">
+                    @foreach (string opt in options)
+                    {
+                        <option value="@opt" selected="@(opt == ViewBag.SelectedEnd ? "selected" : null)">@opt</option>
+                    }
+                </select>
+                <span class="input-group-text">
+                    <i class="fas fa-calendar"></i>
+                </span>
+            </div>
+
+            <button type="submit" class="btn btn-sm btn-outline-secondary ms-2">
+                <i class="fas fa-sync-alt"></i> 查詢
+            </button>
+        </form>
+        <div>
+            <h4>★ 請先查詢，再點擊Line Chart資料點瀏覽<strong>科部別</strong>服務量</h4>
+        </div>
+    </div>
+</p>
+
+<div class="row">
+    <div class="col-12">
+        <div class="dashboard_graph">
+            <div class="row">
+                <div class="col-md-12"><h3>急診人次</h3></div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 border-right">
+                    <div class="chart-box" style="height:250px; margin-bottom:10px;">
+                        <canvas id="chartERVisits"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="pie-container" style="height:250px; position: relative;">
+                        <canvas id="PieChartERVisits"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-12">
+        <div class="dashboard_graph">
+            <div class="row">
+                <div class="col-md-12"><h3>急診暫留人次</h3></div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 border-right">
+                    <div class="chart-box" style="height:250px; margin-bottom:10px;">
+                        <canvas id="chartBordings"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="pie-container" style="height:250px; position: relative;">
+                        <canvas id="PieChartBordings"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-12">
+        <div class="dashboard_graph">
+            <div class="row">
+                <div class="col-md-12"><h3>急診轉一般病房比率</h3></div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 border-right">
+                    <div class="chart-box" style="height:250px; margin-bottom:10px;">
+                        <canvas id="chartAdmissionRate"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="pie-container" style="height:250px; position: relative;">
+                        <canvas id="PieChartAdmissionRate"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script type="text/javascript">
+
+    
+
+    //取資料
+    function initializeDashboardCharts() {
+    const datalabels = @Html.Raw(Json.Serialize(Model.Select(x => x.YearMonth)));
+    const ervisitsData = @Html.Raw(Json.Serialize(Model.Select(x => x.TotalERVisits)));
+    const bordingsData = @Html.Raw(Json.Serialize(Model.Select(x => x.TotalBordings)));
+    const AdmissionData = @Html.Raw(Json.Serialize(Model.Select(x => x.AdmissionRate)));
+    // if (datalabels.length > 0) {
+    // const lastMonth = datalabels[datalabels.length - 1];
+    // updatePieChart(lastMonth);
+    // }
+
+
+    //共用Chart設定
+    const commonOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+    legend: {
+    display: true,
+    position: 'top',
+    align: 'center',
+    labels: {
+    boxHeight: 2,
+    padding: 15, 
+    font: { size: 14}
+    }
+    }
+    },
+    scales: {
+    x: { grid: { display: false } ,ticks: {autoSkip: false}},
+    y: { beginAtZero: true }
+    },
+
+    onClick: (event, elements, chart) => {
+    if (elements.length > 0) {
+    const firstPoint = elements[0];
+
+    //取索引
+    const index = firstPoint.index;
+    const datasetIndex = firstPoint.datasetIndex;
+
+    const label = chart.data.labels[index];
+    const value = chart.data.datasets[datasetIndex].data[index];
+
+    console.log('點擊(YearMonth):', label);
+
+    updatePieChart(label);
+    // var ctx = document.getElementById("PieChartERVisits");
+    // var myChart = new Chart(ctx, {
+    // type: 'pie',
+    // data: {
+    // labels: ["一月", "二月", "三月", "四月", "五月", "六月"],
+    // datasets: [{
+    // label: '上課人數',
+    // data: [1,2,3,4,5,6],
+    // backgroundColor: '#B97687',
+    // }]
+    // },
+    // });
+
+
+    }
+    }
+    };
+
+
+    //急診人次Line Chart
+    new Chart(document.getElementById('chartERVisits'), {
+    type: 'line',
+    data: { labels: datalabels, datasets: [{ label: '趨勢圖(人次)', data: ervisitsData, borderColor: '#e6af75', backgroundColor: '#e6af75', tension: 0.4,pointRadius:5,pointHoverRadius: 6 }] },
+    options: commonOptions
+    });
+    //暫留人次Line Chart
+    new Chart(document.getElementById('chartBordings'), {
+    type: 'line',
+    data: { labels: datalabels, datasets: [{ label: '趨勢圖(人次)', data: bordingsData, borderColor: '#e6af75', backgroundColor:'#e6af75', tension: 0.4,pointRadius:5,pointHoverRadius: 6}] },
+    options: commonOptions
+    });
+
+    //轉一般病房比率Line Chart
+    new Chart(document.getElementById('chartAdmissionRate'), {
+    type: 'line',
+    data: { labels: datalabels, datasets: [{ label: '趨勢圖(%)', data: AdmissionData, borderColor: '#e6af75', backgroundColor: '#e6af75', tension: 0.4,pointRadius:5,pointHoverRadius: 6}] },
+    options: commonOptions
+    });
+
+
+    }
+
+   
+
+    //PieChart函式
+    let PieChartERVisits, PieChartBordings, PieChartAdmissionRate;
+    function myPie(canvasId, currentChart, labels, data, labelName, titleText) {
+    if (currentChart) {
+    currentChart.destroy();
+    }
+    var ctx  =  document.getElementById(canvasId);
+
+    const pieColors = [
+    '#B97687',
+    '#838BB2',
+    '#FFD6AA',
+    '#B1D3C5',
+    '#83B1C9',
+    ];
+    return new Chart(ctx, {
+    type: 'pie',
+    data: {
+    labels: labels,
+    datasets:
+    [{
+    label: labelName,
+    data: data,
+    backgroundColor: pieColors,
+    borderWidth: 1
+    }]
+    },
+    options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { title: {display:true,text: titleText,font: { size: 16, weight: 'bold' }} } 
+   
+    }
+    });
+    }
+
+    function updatePieChart(yearMonth) {
+    $.ajax({
+    url: "@Url.Action("GetERTriageData", "Indicators")",
+    type: "POST",
+    data: { yearmonth: yearMonth }
+    }).done(function (data) {
+    console.log("後端回傳資料:", data);
+   
+    PieChartERVisits = myPie("PieChartERVisits", PieChartERVisits, data.xAry, data.yAryERVisits, '急診人次', yearMonth + "各檢傷分布");
+    PieChartBordings = myPie("PieChartBordings", PieChartBordings, data.xAry, data.yAryBordings, '急診暫留人次', yearMonth + "各檢傷分布");
+    PieChartAdmissionRate = myPie("PieChartAdmissionRate", PieChartAdmissionRate, data.xAry, data.yAryAdmissionRate, '急診轉一般病房比率(%)', yearMonth + "各檢傷分布");
+
+    }).fail(function (result) {
+    console.error(`${result.status} : ${result.statusText}`);
+    });
+    }
+
+    // function Todeptanalysis(deptName) {
+    //     var url = '@Url.Action("Index", "Combine")';
+    //     var safeDeptId = encodeURIComponent(deptName);
+    //     var finalUrl = url + "?deptName=" + safeDeptId;
+    //     window.location.href = finalUrl;
+    // }
+
+    //Chart.js自動執行
+    document.addEventListener('DOMContentLoaded', function() {
+    function waitForChart() {
+    if (typeof window.Chart !== 'undefined') {
+    initializeDashboardCharts();
+    } else {
+    setTimeout(waitForChart, 50);
+    }
+    }
+    waitForChart();
+    });
+</script>

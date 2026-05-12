@@ -1,0 +1,416 @@
+﻿@{
+    ViewData["Title"] = "Index";
+}
+@{
+    var options = ViewBag.YearMonth as List<string>;
+}
+
+<ul class="list-unstyled">
+    <li class="media">
+        <div class="text-white rounded-circle d-flex align-items-center justify-content-center avatar-lg me-3" style="background-color: #b97687;">
+            <i class="fa-solid fa-envelope fa-bounce"
+               style="--fa-bounce-start-scale-x: 1;--fa-bounce-start-scale-y: 1;--fa-bounce-jump-scale-x: 1;--fa-bounce-jump-scale-y: 1;--fa-bounce-land-scale-x: 1;--fa-bounce-land-scale-y: 1;--fa-bounce-rebound: 0;"></i>
+        </div>
+        <div class="media-body">
+            <h1>本月異常指標</h1>
+        </div>
+    </li>
+</ul>
+<p>
+    <div class="row">
+        @if (ViewBag.TotalGrowthRate < -10)
+        {
+            <div class="row gy-4 mb-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm h-100">
+                        <a href="@Url.Action("OPD", "Indicators")">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0 me-3">
+                                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center avatar-lg">
+                                            <i class="fas fa-users fs-4"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h4 class="text-muted text-uppercase mb-1 small">門診人次</h4>
+                                        <h4 class="mb-0">@ViewBag.CurrentTotal.ToString("N0")</h4>
+
+                                    </div>
+                                </div>
+                                <div class="mt-2 pt-2 border-top">
+                                    <div class="d-flex align-items-center">
+                                        <h5 class="text-muted">較去年同期  </h5>
+                                        @if (@ViewBag.TotalGrowthRate > 0)
+                                        {
+                                            <h5 class="text-success me-1"><i class="fas fa-arrow-up"></i>@(ViewBag.TotalGrowthRate)%</h5>
+                                        }
+                                        else
+                                        {
+                                            <h5 class="text-danger me-1"><i class="fas fa-arrow-down"></i>@(ViewBag.TotalGrowthRate)%</h5>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (ViewBag.FirstGrowthRate < -10)
+        {
+            <div class="row gy-4 mb-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm h-100">
+                        <a href="@Url.Action("OPD", "Indicators")">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0 me-3">
+                                        <div class="bg-info text-white rounded-circle d-flex align-items-center justify-content-center avatar-lg">
+                                            <i class="fas fa-first-aid fs-4"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h4 class="text-muted text-uppercase mb-1 small">初診人次</h4>
+                                        <h4 class="mb-0">@ViewBag.CurrentFirst.ToString("N0")</h4>
+                                    </div>
+                                </div>
+                                <div class="mt-2 pt-2 border-top">
+                                    <div class="d-flex align-items-center">
+                                        <h5 class="text-muted">較去年同期  </h5>
+                                        @if (@ViewBag.FirstGrowthRate > 0)
+                                        {
+                                            <h5 class="text-success me-1"><i class="fas fa-arrow-up"></i>@(ViewBag.FirstGrowthRate)%</h5>
+                                        }
+                                        else
+                                        {
+                                            <h5 class="text-danger me-1"><i class="fas fa-arrow-down"></i>@(ViewBag.FirstGrowthRate)%</h5>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (ViewBag.RateGrowthRate < -10)
+        {
+            <div class="row gy-4 mb-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm h-100">
+                        <a href="@Url.Action("OPD", "Indicators")">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0 me-3">
+                                        <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center avatar-lg">
+                                            <i class="fas fa-chart-line fs-4"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h4 class="text-muted text-uppercase mb-1 small">門診初診率</h4>
+                                        <h4 class="mb-0">@ViewBag.CurrentRate.ToString("N0")%</h4>
+                                    </div>
+                                </div>
+                                <div class="mt-2 pt-2 border-top">
+                                    <div class="d-flex align-items-center">
+                                        <h5 class="text-muted">較去年同期  </h5>
+                                        @if (@ViewBag.RateGrowthRate > 0)
+                                        {
+                                            <h5 class="text-success me-1"><i class="fas fa-arrow-up"></i>@(ViewBag.RateGrowthRate)%</h5>
+                                        }
+                                        else
+                                        {
+                                            <h5 class="text-danger me-1"><i class="fas fa-arrow-down"></i>@(ViewBag.RateGrowthRate)%</h5>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+
+
+    @if (ViewBag.InTotalGrowthRate < -10)
+    {
+            <div class="row gy-4 mb-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm h-100">
+                        <a href="@Url.Action("INPT", "Indicators")">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0 me-3">
+                                        <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center avatar-lg">
+                                            <i class="fas fa-bed fs-4"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h4 class="text-muted text-uppercase mb-1 small">住院人次</h4>
+                                        <h4 class="mb-0">@ViewBag.CurrentInVisits.ToString("N0")</h4>
+                                    </div>
+                                </div>
+                                <div class="mt-2 pt-2 border-top">
+                                    <div class="d-flex align-items-center">
+                                        <h5 class="text-muted">較去年同期  </h5>
+                                        @if (@ViewBag.InVisitsGrowthRate > 0)
+                                        {
+                                            <h5 class="text-success me-1"><i class="fas fa-arrow-up"></i>@(ViewBag.InVisitsGrowthRate)%</h5>
+                                        }
+                                        else
+                                        {
+                                            <h5 class="text-danger me-1"><i class="fas fa-arrow-down"></i>@(ViewBag.InVisitsGrowthRate)%</h5>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                </div>
+    }
+
+    @if (ViewBag.BeddaysGrowthRate < -10)
+        {
+            <div class="row gy-4 mb-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm h-100">
+                        <a href="@Url.Action("INPT", "Indicators")">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0 me-3">
+                                        <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center avatar-lg">
+                                            <i class="fas fa-bed fs-4"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h4 class="text-muted text-uppercase mb-1 small">住院人日</h4>
+                                        <h4 class="mb-0">@ViewBag.CurrentBeddays.ToString("N0")</h4>
+                                    </div>
+                                </div>
+                                <div class="mt-2 pt-2 border-top">
+                                    <div class="d-flex align-items-center">
+                                        <h5 class="text-muted">較去年同期  </h5>
+                                        @if (@ViewBag.BeddaysGrowthRate > 0)
+                                        {
+                                            <h5 class="text-success me-1"><i class="fas fa-arrow-up"></i>@(ViewBag.BeddaysGrowthRate)%</h5>
+                                        }
+                                        else
+                                        {
+                                            <h5 class="text-danger me-1"><i class="fas fa-arrow-down"></i>@(ViewBag.BeddaysGrowthRate)%</h5>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+    }
+
+    @if (ViewBag.AlosGrowthRate > 10)
+        {
+            <div class="row gy-4 mb-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm h-100">
+                        <a href="@Url.Action("INPT", "Indicators")">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0 me-3">
+                                        <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center avatar-lg">
+                                            <i class="fas fa-bed fs-4"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h4 class="text-muted text-uppercase mb-1 small">一般病房平均住院日</h4>
+                                        <h4 class="mb-0">@ViewBag.CurrentAlos.ToString("0.0")</h4>
+                                    </div>
+                                </div>
+                                <div class="mt-2 pt-2 border-top">
+                                    <div class="d-flex align-items-center">
+                                        <h5 class="text-muted">較去年同期  </h5>
+                                        @if (@ViewBag.AlosGrowthRate > 0)
+                                        {
+                                            <h5 class="text-success me-1"><i class="fas fa-arrow-up"></i>@(ViewBag.AlosGrowthRate)%</h5>
+                                        }
+                                        else
+                                        {
+                                            <h5 class="text-danger me-1"><i class="fas fa-arrow-down"></i>@(ViewBag.AlosGrowthRate)%</h5>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+    }
+
+    @if (ViewBag.OccrateGrowthRate < -10)
+        {
+            <div class="row gy-4 mb-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm h-100">
+                        <a href="@Url.Action("INPT", "Indicators")">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0 me-3">
+                                        <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center avatar-lg">
+                                            <i class="fas fa-bed fs-4"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h4 class="text-muted text-uppercase mb-1 small">一般病房佔床率</h4>
+                                        <h4 class="mb-0">@ViewBag.CurrentOccRate.ToString("0.0")%</h4>
+                                    </div>
+                                </div>
+                                <div class="mt-2 pt-2 border-top">
+                                    <div class="d-flex align-items-center">
+                                        <h5 class="text-muted">較去年同期  </h5>
+                                        @if (@ViewBag.OccRateGrowthRate > 0)
+                                        {
+                                            <h5 class="text-success me-1"><i class="fas fa-arrow-up"></i>@(ViewBag.OccRateGrowthRate)%</h5>
+                                        }
+                                        else
+                                        {
+                                            <h5 class="text-danger me-1"><i class="fas fa-arrow-down"></i>@(ViewBag.OccRateGrowthRate)%</h5>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+    }
+
+    @if (ViewBag.ERTotalGrowthRate < -10)
+        {
+            <div class="row gy-4 mb-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm h-100">
+                        <a href="@Url.Action("ER", "Indicators")">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0 me-3">
+                                        <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center avatar-lg">
+                                            <i class="fas fa-ambulance fs-4"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h4 class="text-muted text-uppercase mb-1 small">急診人次</h4>
+                                        <h4 class="mb-0">@ViewBag.CurrentERVisits.ToString("N0")</h4>
+                                    </div>
+                                </div>
+                                <div class="mt-2 pt-2 border-top">
+                                    <div class="d-flex align-items-center">
+                                        <h5 class="text-muted">較去年同期  </h5>
+                                        @if (@ViewBag.ERVisitsGrowthRate > 0)
+                                        {
+                                            <h5 class="text-success me-1"><i class="fas fa-arrow-up"></i>@(ViewBag.ERVisitsGrowthRate)%</h5>
+                                        }
+                                        else
+                                        {
+                                            <h5 class="text-danger me-1"><i class="fas fa-arrow-down"></i>@(ViewBag.ERVisitsGrowthRate)%</h5>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+            </div>
+            </div>
+
+    }
+    @if (ViewBag.BordingsGrowthRate > 10)
+        {
+            <div class="row gy-4 mb-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm h-100">
+                        <a href="@Url.Action("ER", "Indicators")">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0 me-3">
+                                        <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center avatar-lg">
+                                            <i class="fas fa-ambulance fs-4"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h4 class="text-muted text-uppercase mb-1 small">急診暫留人次</h4>
+                                        <h4 class="mb-0">@ViewBag.CurrentBordings.ToString("N0")</h4>
+                                    </div>
+                                </div>
+                                <div class="mt-2 pt-2 border-top">
+                                    <div class="d-flex align-items-center">
+                                        <h5 class="text-muted">較去年同期  </h5>
+                                        @if (@ViewBag.BordingsGrowthRate > 0)
+                                        {
+                                            <h5 class="text-success me-1"><i class="fas fa-arrow-up"></i>@(ViewBag.BordingsGrowthRate)%</h5>
+                                        }
+                                        else
+                                        {
+                                            <h5 class="text-danger me-1"><i class="fas fa-arrow-down"></i>@(ViewBag.BordingsGrowthRate)%</h5>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+    }
+    @if (ViewBag.AdmissionRateGrowthRate < -10)
+        {
+            <div class="row gy-4 mb-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm h-100">
+                        <a href="@Url.Action("ER", "Indicators")">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0 me-3">
+                                        <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center avatar-lg">
+                                            <i class="fas fa-ambulance fs-4"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h4 class="text-muted text-uppercase mb-1 small">急診轉一般病房比率</h4>
+                                        <h4 class="mb-0">@ViewBag.CurrentAdmissionRate.ToString("0.0")%</h4>
+                                    </div>
+                                </div>
+                                <div class="mt-2 pt-2 border-top">
+                                    <div class="d-flex align-items-center">
+                                        <h5 class="text-muted">較去年同期  </h5>
+                                        @if (@ViewBag.AdmussionRateGrowthRate > 0)
+                                        {
+                                            <h5 class="text-success me-1"><i class="fas fa-arrow-up"></i>@(ViewBag.AdmussionRateGrowthRate)%</h5>
+                                        }
+                                        else
+                                        {
+                                            <h5 class="text-danger me-1"><i class="fas fa-arrow-down"></i>@(ViewBag.AdmussionRateGrowthRate)%</h5>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+    }
+
+    </div>
+
+    @if (ViewBag.TotalGrowthRate >= -10 && ViewBag.FirstGrowthRate >= -10 && ViewBag.RateGrowthRate >= -10)
+    {
+        <div class="alert alert-success text-center py-5">
+            <i class="fas fa-check-circle fs-1 mb-3"></i>
+            <h4>本月指標表現良好</h4>
+        </div>
+    }
+</p>

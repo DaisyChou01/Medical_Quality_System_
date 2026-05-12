@@ -1,0 +1,189 @@
+﻿@using MyProject;
+@using MyProject.Models;
+@{
+    ViewData["Title"] = "Index";
+    // Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+@{
+    bool IsAdmin = false;
+    Employee member = Context.Session.Get<Employee>("user");
+    if (member != null) //有登入
+    {
+        IsAdmin = member.Role == "Admin";
+
+    }
+}
+
+
+<style>
+    .carousel-item {
+        transition-delay: 0s !important; 
+        transition-duration: 0.6s !important; /*加快滑動過程*/
+    }
+    .carousel-indicators li {
+        list-style: none; 
+    }
+    .carousel-indicators li {
+        box-sizing: content-box;
+        -ms-flex: 0 1 auto;
+        flex: 0 1 auto;
+        width: 30px;
+        height: 10px;
+        margin-right: 3px;
+        margin-left: 3px;
+        text-indent: -999px;
+        cursor: pointer;
+        background-color: #fff;
+        background-clip: padding-box;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        opacity: .5;
+        transition: opacity 0.6s ease;
+    }
+
+    #jsGrid {
+        font-size: 1.25em !important;
+    }
+
+    .jsgrid-header-cell {
+        font-weight: bold;
+    }
+</style>
+
+
+<title>Index</title>
+<link href="~/js/jsgrid/jsgrid.css" rel="stylesheet" />
+<link href="~/js/jsgrid/jsgrid-theme.css" rel="stylesheet" />
+
+<ul class="list-unstyled">
+    <li class="media">
+        <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center avatar-lg me-3">
+            <i class="bi bi-stars"></i>
+        </div>
+        <div class="media-body">
+            <h1>最新消息</h1>
+        </div>
+    </li>
+</ul>
+
+<div class="container">
+    <div id="carousel1" class="carousel slide" data-interval="3000" >
+        <ol class="carousel-indicators">
+            <li data-target="#carousel1" data-slide-to="0" class="active"></li>
+            <li data-target="#carousel1" data-slide-to="1"></li>
+            <li data-target="#carousel1" data-slide-to="2"></li>
+        </ol>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <a href="https://dep.mohw.gov.tw/DOMA/lp-983-106.html">
+                <img class="d-block w-100" src="~/images/Tracerbanner.jpg" alt="First slide">
+                </a>
+            </div>
+            <div class="carousel-item">
+                <a href="/Product/Index">
+                <img class="d-block w-100" src="~/images/BookRCAbanner.jpg" alt="Second slide">
+                </a>
+            </div>
+            <div class="carousel-item">
+                <img class="d-block w-100" src="~/images/Linbanner.jpg" alt="Third slide">
+            </div>
+            <a class="carousel-control-prev" href="#carousel1" data-slide="prev">
+                <span class="carousel-control-prev-icon"> </span>
+            </a>
+            <a class="carousel-control-next" href="#carousel1" data-slide="next">
+                <span class="carousel-control-next-icon"> </span>
+            </a>
+        </div>
+    </div>
+</div>
+
+
+<div id="jsGrid"></div>
+
+@section MyJS{
+<script src="~/js/jquery-3.7.1.js"></script>
+<script src="~/js/bootstrap.bundle.js"></script>
+<script src="~/js/jsgrid/jsgrid.js"></script>
+<script src="~/js/jsgrid/jsgrid-zh-tw.js"></script>
+<script src="~/js/jsgrid/myData.js"></script>
+<script>
+
+    $(function () {
+        var isAdmin = @(IsAdmin.ToString().ToLower());
+          $("#jsGrid").jsGrid({
+            width: "100%",
+            height: "400px",
+
+            paging: true,
+            pageSize: 5,
+            pageIndex: 1,
+
+            inserting: isAdmin,
+            editing: isAdmin,
+            sorting: true,
+
+            data: myNews,
+        
+
+            controller: {
+              insertItem: function (item) {
+                $.ajax({
+                  type: "POST",
+                  url: `/data/insertProdcut`,
+                  data: JSON.stringify(item), //json序列化整個item
+                  contentType: "application/json; charset=utf-8",
+                  dataType: "json",
+                  success: function (data) {alert("OK");}
+                });
+              },
+              updateItem: function (item) {
+                $.ajax({
+                  type: "POST",
+                  url: "/data/updateProdcut",
+                  data: JSON.stringify(item),
+                  contentType: "application/json; charset=utf-8",
+                  dataType: "json",
+                  success: function (data) {alert("OK");}
+                });
+              },
+              deleteItem: function (item) {
+                $.ajax({
+                  type: "POST",
+                  url: "/data/deleteProdcut",
+                  data: JSON.stringify(item),
+                  contentType: "application/json; charset=utf-8",
+                  dataType: "json",
+                  success: function (data) {alert("OK");}
+                });
+              },
+            },
+
+            fields: [
+                { 
+                    name: "編號",
+                    type: "number",
+                    width: 50 },
+                {
+                  name: "標題",
+                  type: "text",
+                  width: 150,
+                  validate: "required"
+                },
+                { 
+                    name: "張貼日期",
+                    type: "text",
+                    width: 50 },
+                
+                { 
+                    type: "control",
+                    visible: isAdmin //Admin才顯示控制項
+                }
+            ]
+          });
+        });
+
+
+
+    </script>
+
+}

@@ -1,0 +1,75 @@
+﻿@model MyProject.Models.Product
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<title>Edit</title>
+
+    <div class="row">
+	<div class="col-md-12 col-sm-12">
+		<div class="x_panel">
+			<div class="x_title">
+				<h4>修改書籍</h4>
+			</div>
+		<div class="x_content">
+		<br />
+		<form asp-action="Edit" enctype="multipart/form-data" id="demo-form2" data-parsley-validate class="form-horizontal form-label-left">
+
+		<div class="row mb-3">
+			<label class="col-form-label col-md-3 col-sm-3 label-align" for="name">書名</label>
+			<div class="col-md-6 col-sm-6">
+				<input type="text" class="form-control" asp-for="Pname">
+			</div>
+		</div>
+		<div class="row mb-3">
+			<label class="col-form-label col-md-3 col-sm-3 label-align" for="price">價格</label>
+			<div class="col-md-6 col-sm-6">
+				<input type="text" class="form-control" asp-for="Price">
+			</div>
+		</div>
+		<div class="row mb-3">
+			<label class="col-form-label col-md-3 col-sm-3 label-align" for="author">作者</label>
+			<div class="col-md-6 col-sm-6">
+				<input type="text" class="form-control" asp-for="Author">
+			</div>
+		</div>
+		<div class="row mb-3">
+			<label class="col-form-label col-md-3 col-sm-3 label-align" for="publisher">出版社</label>
+			<div class="col-md-6 col-sm-6">
+				<input type="text" class="form-control" asp-for="Publisher">
+			</div>
+		</div>
+		<div class="row mb-3">
+			<label class="col-form-label col-md-3 col-sm-3 label-align" for="image">書籍圖片</label>
+			<div class="col-md-6 col-sm-6">
+				<div class="col-lg-5">
+				<img src="~/bookloads/@Model.Image" style="width:80px"/>
+				</div>
+				<input type="file" class="form-control" id="imageUpload" name="file">
+			</div>
+		</div>
+
+		<div class="ln_solid"></div>
+		<div class="row mb-3">
+			<div class="col-md-6 col-sm-6 offset-md-3">
+				<div class="d-grid gap-2 d-md-flex justify-content-md-start">
+					<input type="hidden" asp-for="Image"/>
+					<input type="hidden" asp-for="Pid"/>
+					<a asp-controller="Product" asp-action="Index" class="btn btn-outline-secondary">取消</a>
+					<button type="submit" class="btn btn-success">修改</button>
+				</div>
+			</div>
+		</div>
+
+		</form>
+		
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+

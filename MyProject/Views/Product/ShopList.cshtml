@@ -1,0 +1,50 @@
+﻿@model IEnumerable<MyProject.Models.Cart>
+@{
+    ViewData["Title"] = "ShopList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<title>ShopList</title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="x_panel">
+            <div class="x_title">
+                <h2>
+                    購買清單 <span class="badge bg-primary"></span>
+                </h2>
+                <div class="clearfix"></div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>購買者</th>
+                            <th>書籍</th>
+                            <th>數量</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Member.Name)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.PidNavigation.Pname)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Amount)
+                                </td>
+                            </tr>
+
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>

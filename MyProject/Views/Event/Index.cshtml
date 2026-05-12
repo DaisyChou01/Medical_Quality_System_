@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Index";
+}
+@{
+    var options = ViewBag.YearMonth as List<string>;
+}
+
+<ul class="list-unstyled">
+    <li class="media">
+        <div class="text-white rounded-circle d-flex align-items-center justify-content-center avatar-lg me-3" style="background-color: #b97687;">
+            <i class="fa-solid fa-envelope fa-bounce"
+               style="--fa-bounce-start-scale-x: 1;--fa-bounce-start-scale-y: 1;--fa-bounce-jump-scale-x: 1;--fa-bounce-jump-scale-y: 1;--fa-bounce-land-scale-x: 1;--fa-bounce-land-scale-y: 1;--fa-bounce-rebound: 0;"></i>
+        </div>
+        <div class="media-body">
+            <h1>本月異常指標，已成功發送信件</h1>
+        </div>
+    </li>
+</ul>

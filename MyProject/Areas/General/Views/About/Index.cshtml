@@ -1,0 +1,67 @@
+﻿@using MyProject.Models;
+@using MyProject;
+@model IEnumerable<MyProject.Models.Employee>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/General/Views/Shared/_Layout.cshtml";
+}
+@{
+    var manager = Model.FirstOrDefault(u => u.Role == "manager");
+    var teamMembers = Model.Where(u => u.Role.Trim() == "memberql").ToList();
+}
+
+<div class="container">
+    <br />
+    <h2 class="mb-4"><i class="fas fa-handshake"></i> 品質管理團隊</h2>
+    
+    <div class="row">
+
+        @if (manager != null)
+        {
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-header text-center" style="background-color: #909FA6;color: white">
+                        <h5 class="mb-0 fw-bold">主任</h5>
+                    </div>
+                    <div class="text-center pt-3">
+                        <img src="~/images/@(manager.Empid).jpg"
+                             class="rounded-circle border shadow-sm"
+                             style="width: 120px; height: 120px; object-fit: cover;" />
+                             @* onerror="this.src='/images/default-avatar.png';"> *@
+                        </div>
+                        <div class="card-body">
+                            <h5 class="text-center mb-3">@manager.Name</h5>
+                            <p class="mb-1"><i class="fas fa-id-card text-primary me-2"></i>編號：@manager.Empid</p>
+                            <p class="mb-1"><i class="fas fa-user-tag text-primary me-2"></i>職稱：@manager.Profession</p>
+                            <p class="mb-1 text-truncate" title="@manager.Email"><i class="fas fa-envelope text-primary me-2"></i>E-mail：@manager.Email</p>
+                            <p class="mb-0"><i class="fas fa-phone text-primary me-2"></i>分機：@manager.Phone</p>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @foreach (var user in teamMembers)
+            {
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-header text-center" style="background-color: #F5DDAD;">
+                            <h5 class="mb-0 fw-bold">@user.Profession</h5>
+                        </div>
+                        <div class="text-center pt-3">
+                            <img src="~/images/@(user.Empid).jpg"
+                                 class="rounded-circle border shadow-sm"
+                                 style="width: 120px; height: 120px; object-fit: cover;"
+                                 onerror="this.src='/images/default-avatar.png';">
+                            </div>
+                            <div class="card-body">
+                                <h5 class="text-center mb-3">@user.Name</h5>
+                                <p class="small mb-1"><i class="fas fa-id-card text-primary me-2"></i>編號：@user.Empid</p>
+                                <p class="small mb-1"><i class="fas fa-user-tag text-primary me-2"></i>職稱：@user.Profession</p>
+                                <p class="small mb-1 text-truncate" title="@user.Email"><i class="fas fa-envelope text-primary me-2"></i>E-mail：@user.Email</p>
+                                <p class="small mb-0"><i class="fas fa-phone text-primary me-2"></i>分機：@user.Phone</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>

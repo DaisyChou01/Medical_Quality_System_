@@ -1,0 +1,242 @@
+﻿@using MyProject
+@using MyProject.Models
+@model MyProject.Models.ProjectDetailViewModel
+
+@{
+    ViewData["Title"] = "ProjectDetail";
+}
+@{
+    Employee user = Context.Session.Get<Employee>("user");
+}
+<style>
+    form {
+        font-size: 1.25em;
+    }
+
+</style>
+
+<ul class="list-unstyled">
+    <li class="media">
+        <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center avatar-lg me-3">
+            <i class="fas fa-chart-line fs-4"></i>
+        </div>
+        <div class="media-body">
+            <h1>專案詳細內容</h1>
+        </div>
+    </li>
+</ul>
+<link href="~/js/sweetalert2.min.css" rel="stylesheet" />
+
+<div>
+    <form data-parsley-validate class="form-horizontal form-label-left" id="projectForm" asp-action="Done" method="post">
+        <input type="hidden" name="projectId" value="@Model.MainProject.ProjectId" />
+        <input type="hidden" name="submitstatus" id="hiddenSubmitStatus" value="Done" />
+        <input type="hidden" name="progress" id="hiddenProgress" value="@Model.MainProject.Progress" />
+
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3 col-sm-3 label-align">
+                專案主題<span></span>
+            </label>
+            <div class="col-md-6 col-sm-6">
+                <span type="text" class="form-control">@Model.MainProject.ProjectName</span>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3 col-sm-3 label-align">
+                指標<span></span>
+            </label>
+            <div class="col-md-6 col-sm-6">
+                <span type="text" class="form-control">@Model.MainProject.Indicators</span>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3 col-sm-3 label-align">
+                建立者<span></span>
+            </label>
+            <div class="col-md-6 col-sm-6">
+                <span type="text" class="form-control">@Model.CreatorName</span>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3 col-sm-3 label-align">
+                團隊成員<span></span>
+            </label>
+            <div class="col-md-6 col-sm-6">
+                <div class="form-control h-auto">
+                    <ul class="mb-0">
+                        @foreach (var member in Model.TeamMembers)
+                        {
+                            <li>@member.Dept - @member.Name</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3 col-sm-3 label-align">
+                建立日期<span></span>
+            </label>
+            <div class="col-md-6 col-sm-6">
+                <span type="text" class="form-control">@Model.MainProject.CreateDate</span>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3 col-sm-3 label-align">
+                預計完成日期<span></span>
+            </label>
+            <div class="col-md-6 col-sm-6">
+                <span type="text" class="form-control">@Model.MainProject.DueDate</span>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3 col-sm-3 label-align">
+                專案摘要<span></span>
+            </label>
+            <div class="col-md-6 col-sm-6">
+                <div class="form-control h-auto">
+                    @Model.MainProject.Summary
+                </div>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3 col-sm-3 label-align">
+                Plan<span></span>
+            </label>
+            <div class="col-md-6 col-sm-6">
+                <div class="form-control h-auto">
+                    @Model.MainProject.Plan
+                </div>
+            </div>
+        </div>
+        <div class="row mb-3">
+        <label class="col-form-label col-md-3 col-sm-3 label-align">
+            Do<span></span>
+        </label>
+        <div class="col-md-6 col-sm-6">
+            <div class="form-control h-auto">
+                @Model.MainProject.Do
+            </div>
+        </div>
+    </div>
+    <div class="row mb-3">
+        <label class="col-form-label col-md-3 col-sm-3 label-align">
+            Check<span></span>
+        </label>
+        <div class="col-md-6 col-sm-6">
+            <div class="form-control h-auto">
+                @Model.MainProject.Check
+            </div>
+        </div>
+    </div>
+    <div class="row mb-3">
+        <label class="col-form-label col-md-3 col-sm-3 label-align">
+            Action<span></span>
+        </label>
+        <div class="col-md-6 col-sm-6">
+            <div class="form-control h-auto">
+                @Model.MainProject.Action
+            </div>
+        </div>
+    </div>
+    <div class="row mb-3">
+        <label class="col-form-label col-md-3 col-sm-3 label-align">
+            檔案<span></span>
+        </label>
+        <div class="col-md-6 col-sm-6">
+            @* <img src="~/Project/ReadPhoto/@Model.MainProject.ProjectId" /> *@
+            <img src="data:image/jpg;base64, @Convert.ToBase64String(Model.MainProject.Photo!)" />
+        </div>
+    </div>
+        @if (user.Role != "manager" && Model.MainProject.Status == "執行中")
+            {
+                @if (Model.IsOverdue)
+                {
+                    <div class="row mb-3">
+                        <label class="col-form-label col-md-3 col-sm-3 label-align text-danger">
+                            <strong>逾期原因 (必填)</strong>
+                        </label>
+                        <div class="col-md-6 col-sm-6">
+                            <textarea name="note" id="overdueNote" class="form-control" placeholder="請輸入逾期完成之原因..." style="border: 2px solid #dc3545;"></textarea>
+                        </div>
+                    @* <div class="col-md-2 col-sm-2 btn btn-outline-info btn-sm" id="demobtn">
+                            <i class="fas fa-magic"></i> 自動填入示範內容
+                        </div> *@
+                    </div>
+                }
+                @* else
+                {
+                    <input type="hidden" name="note" value="結案"/>
+                } *@
+
+                
+                    <div class="row mb-3">
+                        <button type="button" id="Confirmdone" class="btn btn-success" onclick="return false">確定結案</button>
+                    </div>
+                
+            }
+        </form>
+</div>
+@* @if (user.Empid <= 2)
+    {
+        <div style="font-size: 1.5em;">
+            <i class="bi bi-file-earmark-text"></i><a asp-action="ReviewList">Back to List</a>
+        </div>
+    }
+    else
+    { *@
+        <div style="font-size: 1.5em;">
+            <i class="bi bi-file-earmark-text"></i><a asp-action="Index">Back to List</a>
+        </div>
+    @* } *@
+
+@section MyJS{
+    <script src="~/js/sweetalert2.min.js"></script>
+    <script>
+        $(function () {
+          $("#Confirmdone").click(function () {
+              let currentProgress = parseInt($("#hiddenProgress").val());
+              if (currentProgress < 100){
+                swal({
+                    title: '無法結案',
+                    text: "專案進度尚未達到 100%，請再確認！",
+                });
+                return;
+              }
+                swal({
+                    title: '確認結案?',
+                    text: "結案後狀態將轉為「已結案」，且無法再修改內容！",
+                    type: 'question',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: '確定結案',
+                    cancelButtonText: '取消'
+                }).then(
+                function(result){
+                 if (result) {
+                  $("#hiddenSubmitStatus").val("Done");
+                  
+                  let today = new Date().toISOString().split('T')[0];
+                  $('<input>').attr({
+                      type: 'hidden',
+                      name: 'donedate',
+                      value: today
+                  }).appendTo('#projectForm');
+
+                  $("#projectForm").submit();
+                      }
+                      
+                });
+          });
+        });
+
+        //自動寫入範例
+        $(function(){
+            $("#demobtn").on("click", function(){
+                $("#overdueNote").val("因配合政府新政策時程，專案進度落後，導致無法如期完成，請見諒！");
+            });
+        });
+        
+        
+       
+    </script>
+}

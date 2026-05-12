@@ -1,0 +1,120 @@
+﻿@using MyProject
+@using MyProject.Models
+@model IEnumerable<MyProject.Models.Product>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+@{
+    bool IsAdmin = false;
+    Employee member = Context.Session.Get<Employee>("user");
+    if (member != null) //有登入
+    {
+        IsAdmin = member.Role == "Admin";
+
+    }
+}
+<title>ProductList</title>
+<link href="~/js/sweetalert2.min.css" rel="stylesheet" />
+<div class="row">
+    <div class="col-md-12">
+        <div class="x_panel">
+            <div class="x_title">
+                <h2>
+                    書籍清單 <span class="badge bg-primary"></span>
+                </h2>
+                <div class="clearfix"></div>
+            </div>
+            <div class="x_content">
+                <div class="col-md-3">
+                    <a class="btn btn-primary" asp-action="Create">
+                        <i class="fas fa-plus me-2"></i>新增書籍
+                    </a>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th style="width: 20%">書名</th>
+                            <th>價格</th>
+                            <th>作者</th>
+                            <th>出版社</th>
+                            <th>圖片</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Pname)
+                                </td>
+                                <td>NT$ 
+                                    @Html.DisplayFor(modelItem => item.Price)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Author)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Publisher)
+                                </td>
+                                <td>
+                                    <img src="~/bookloads/@item.Image" style="width:50px" />
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Edit" asp-route-id="@item.Pid" class="btn btn-primary btn-sm" title="繼續編輯">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        <form id="productindexform" asp-action="Delete" method="post">
+                                            <input type="hidden" name="id" value="@item.Pid" />
+                                            <button type="button" class="btn btn-danger btn-sm btn-delete" title="刪除專案">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section MyJS{
+    <script src="~/js/sweetalert2.min.js"></script>
+   <script>
+    $(function () {
+          $(".btn-delete").click(function () {
+                swal({
+                    title: '確認?',
+                    text: "書籍即將被刪除!",
+                    type: 'question',
+                    showCancelButton: true,
+                }).then(
+                function(){
+                     $("#productindexform").submit();
+                },
+                function(){
+                    swal({
+                        title: '取消',
+                        title: '取消刪除',
+                        type: 'error',
+                    });
+                }
+                
+                );
+
+
+          });
+        });
+    </script>
+}
