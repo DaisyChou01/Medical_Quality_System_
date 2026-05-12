@@ -1,4 +1,4 @@
-# Medical Quality System
+# Medical Quality System 
 
 本專案是一個整合醫療品質指標監控 (KPI Monitoring) 與 PDCA 改善專案管理 (Project Management workflow) 的 Web 應用平台。透過資訊化工具落實醫療品質管理，並提供視覺化決策支援。
 
@@ -66,12 +66,12 @@
 |**Employees**|EMPId / Role / Dept|int / nvarchar|儲存員工身分、所屬科部與角色權限|
 |**Project**|ProjectId / Status / Progress|int / nvarchar|儲存專案 PDCA 內容、執行進度與審核狀態|
 |**ProjectNotify**|ReceiverId / Message / IsRead|int / nvarchar|專案待辦、待審核、逾期通知紀錄|
-|**ProjectMember**|MemberId / ProjectId |int |專案成員，串接Employees與Project，使用者可依科部別新增所屬科部內的員工作為專案成員|
+|**ProjectMember**|MemberId / ProjectId|int|專案成員，串接Employees與Project，使用者可依科部別新增所屬科部內的員工作為專案成員|
 |**OPD**|OpdDate / IsFirstTime / DeptID|nvarchar / int|門診資料|
 |**INPT**|OccRate / BedDays / Visits|decimal / int|住院資料|
 |**ER**|Triage / Boarding\_Visits|int|急診資料|
 |**DeptTable**|DeptID / DeptName / DeptLevel|int / nvarchar|科部別資料，串接需下鑽科部別層的資料表|
-|**TimeTable**|DataDate / YearMonth|nvarchar |時間表資料，串接需長期趨勢呈現的資料表|
+|**TimeTable**|DataDate / YearMonth|nvarchar|時間表資料，串接需長期趨勢呈現的資料表|
 |**Product**|Pid / Pname / Price / Image|int / nvarchar|書籍資料|
 |**Cart**|Cartid / Pid / Amount|int|購物資料|
 
